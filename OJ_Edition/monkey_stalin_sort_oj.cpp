@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT · Copyright (c) 2026 QFK-267
 //
 // 思路：先演 32 趟猴大林（小规模时它会真的排好，梗保住），
-//       一旦熔断，立刻老实 std::sort（大规模时不会 TLE）。
+//       一旦熔断，立刻老实 std::sort（结果一定对，代价是时间）。
 // =====================================================================
 #pragma once
 
@@ -12,21 +12,14 @@
 #include <random>
 #include <vector>
 
-// limit：最多演多少趟猴大林，默认 32。
-//        当 n 超过 SMALL_N 时自动跳过演出——因为「乱插」是 O(n·k)，n=1e5 会跑 20 秒。
+// limit：最多演多少趟猴大林，默认 32。演完没排好就交给 std::sort。
+// 没有规模阈值——它就是会演，代价也自己承担（n=1e5 约 20 秒）。
 // 返回：保证有序的数组。
 inline std::vector<int> monkey_stalin_sort_oj(std::vector<int> arr,
                                               int limit = 32,
                                               unsigned seed = 1103515245u) {
     const std::size_t n = arr.size();
     if (n <= 1) return arr;
-
-    // 只在小规模上演猴大林；大规模直接交给 std::sort
-    constexpr std::size_t SMALL_N = 2000;
-    if (n > SMALL_N) {
-        std::sort(arr.begin(), arr.end());
-        return arr;
-    }
 
     std::mt19937 gen(seed);
 
