@@ -76,6 +76,44 @@ g++ -O2 -std=c++17 -o bench bench/bench.cpp && ./bench
 
 ---
 
+---
+
+## 能直接 `#include` 远程吗？（OJ 场景）
+
+**不能。** 判题机的编译环境是离线的：
+
+```
+#include "https://raw.githubusercontent.com/..."   ← 不是合法路径，编译直接失败
+#include <...>                                      ← 只接受本地头文件
+g++ -I <目录>                                       ← 只能在本地目录里找
+```
+
+**所以 OJ 上只能：把代码粘进提交文件。**
+
+为此仓库里放了单文件版：
+
+```
+single/monkey_stalin_sort_for_oj.cpp    ← 直接粘到 main 前面的函数体
+single/example_main.cpp                 ← 完整可提交示例（含 main）
+```
+
+用法：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// ↓ 把 single/monkey_stalin_sort_for_oj.cpp 的内容整段粘在这里
+
+int main() { /* 你的代码 */ }
+```
+
+本地生成/校验：
+
+```bash
+g++ -O2 -std=c++17 -Wall -Wextra -o t single/example_main.cpp && echo ok
+```
+
 ## 免责声明
 
 **这是个玩笑项目。** 名字里的历史人物只是梗，**不对应任何真实政治立场**。
