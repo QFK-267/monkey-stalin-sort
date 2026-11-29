@@ -114,6 +114,20 @@ int main() { /* 你的代码 */ }
 g++ -O2 -std=c++17 -Wall -Wextra -o t single/example_main.cpp && echo ok
 ```
 
+## OJ 混合版
+
+原版只能当乐子（n=10⁵ 要 21 秒，还排不对）。
+想要「梗留着、又不会 TLE」，见 **[OJ_Edition/](OJ_Edition/)** ——
+小数据演猴大林，大数据自动退回 `std::sort`，实测 n≥10⁴ 与 `std::sort` 同速。
+
+```
+OJ_Edition/
+├── README.md                        为什么需要兜底 + 实测对比
+├── monkey_stalin_sort_oj.cpp        可直接粘贴的单文件实现
+├── example_main.cpp                 完整可提交示例
+└── bench_oj.cpp                     三路对比基准
+```
+
 ## 免责声明
 
 **这是个玩笑项目。** 名字里的历史人物只是梗，**不对应任何真实政治立场**。
